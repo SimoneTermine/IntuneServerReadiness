@@ -5,8 +5,9 @@
 - Group readiness findings by explicit GroupId, including hashtable evidence.
 - Clarify app update permission risk when Multi Admin Approval coverage is unverified; retain conservative severity.
 - Recognize additional Remote Help action names.
-- Add three regression tests; CI validation pending.
+- Add three regression tests; [CI completed successfully](https://github.com/SimoneTermine/IntuneServerReadiness/actions/runs/48911243226) on Windows and Ubuntu on December 12, 2026. Offline/live smoke testing remains a release gate; see [validation status](docs/Validation.md).
 - Prepare standalone repository documentation, license and synthetic screenshot.
+- Expand quick start, parameter reference, permissions, troubleshooting and lab procedures; no runtime or version change.
 
 ## v0.4.0-preview
 
@@ -25,8 +26,8 @@
 - Replace static HTML with a standalone navigable dashboard and regression tests.
 - Live verification of new Graph detail paths and PowerShell tests remains pending.
 
-
 ## 0.2.0-preview
+
 - Added conservative SKU filter assessment and platform evidence classification.
 - Added enrollment configuration and RBAC/scope tag evidence, with explicit manual checks.
 - Requested optional read-only script permission; removed write-capable scope.
@@ -35,4 +36,5 @@
 - Pending: runtime tests, tenant validation, effective group/exclusion and RBAC analysis, detailed compliance settings and Conditional Access analysis.
 
 ## 0.1
+
 - Original assignment inventory prototype.
