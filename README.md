@@ -66,7 +66,21 @@ Sign in to the target tenant when prompted. The script requests read-only delega
 
 Each execution creates a unique `Run-*` directory inside the output path. The console prints its location when reporting succeeds. Open the corresponding `Report.html` in a modern browser. Start with **Collection coverage** and **Pre-enrollment readiness**.
 
-To re-analyze previous evidence, create a reduced-detail report, or combine a local server preflight with the tenant assessment, follow the [complete getting started guide](docs/GettingStarted.md).
+To re-analyze previous evidence or create a reduced-detail report, follow the [complete getting started guide](docs/GettingStarted.md).
+
+### Assess a candidate Windows Server (optional)
+
+Copy [Get-WindowsServerPreflight.ps1](Get-WindowsServerPreflight.ps1) to the candidate server and run it from an elevated Windows PowerShell 5.1 session in the directory containing the script. For a server confirmed to be nonproduction, use:
+
+```powershell
+.\Get-WindowsServerPreflight.ps1 `
+    -OutputPath .\ServerPreflight.json `
+    -ConfirmNonProduction
+```
+
+This read-only script generates `ServerPreflight.json` without connecting to Microsoft Graph. Copy the file to your assessment workstation and import it into a live assessment or an offline re-analysis of original, non-redacted tenant evidence. The `-ConfirmNonProduction` switch records an operator attestation, not automatic detection.
+
+See [Local Windows Server preflight](docs/GettingStarted.md#7-local-windows-server-preflight) for the complete procedure and import commands.
 
 ## Dashboard and outputs
 
@@ -96,6 +110,7 @@ The optional `-Anonymize` switch generates a reduced-detail projection; it does 
 | Guide | Contents |
 |---|---|
 | [Getting started](docs/GettingStarted.md) | Live/offline operation, all parameters, sharing and server preflight |
+| [Local Windows Server preflight](docs/GettingStarted.md#7-local-windows-server-preflight) | Generate ServerPreflight.json and combine local and tenant evidence |
 | [Permissions](docs/Permissions.md) | Delegated authentication, scopes and consent |
 | [Known limitations](docs/KnownLimitations.md) | Collection and analysis boundaries |
 | [Troubleshooting](docs/Troubleshooting.md) | Setup, authentication, collection and reporting issues |
@@ -105,7 +120,7 @@ The optional `-Anonymize` switch generates a reduced-detail projection; it does 
 
 ## Project status
 
-Version `v0.4.1-preview`. The [December 12, 2026 CI run](https://github.com/SimoneTermine/IntuneServerReadiness/actions/runs/48911243226) succeeded on Windows and Ubuntu, including PowerShell parsing, Pester and error-level PSScriptAnalyzer checks. Live lab validation of v0.4.0 does not establish coverage for all tenants. See [validation status](docs/Validation.md) for remaining checks.
+Version `v0.4.1-preview`. The [December 12, 2026 post-merge CI run](https://github.com/SimoneTermine/IntuneServerReadiness/actions/runs/48959434068) succeeded on Windows and Ubuntu, including PowerShell parsing, Pester and error-level PSScriptAnalyzer checks. Lab evidence includes successful tenant collection, a local preflight on Windows Server vNext build 29706.1000 with Desktop Experience, and offline integration of the preflight with tenant evidence. These results are limited to the tested environment. See [validation status](docs/Validation.md) for evidence, scope and remaining checks.
 
 Microsoft references: [Windows Server preview](https://learn.microsoft.com/en-us/intune/solutions/end-to-end-guides/windows-server-endpoints-get-started), [Graph role assignment](https://learn.microsoft.com/en-us/graph/api/resources/intune-rbac-deviceandappmanagementroleassignment?view=graph-rest-beta), [configuration template reference](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationpolicytemplatereference?view=graph-rest-beta), [compliance properties](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-beta).
 
