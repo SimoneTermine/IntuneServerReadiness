@@ -1,0 +1,34 @@
+name: PowerShell tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell and run Pester
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw ($errors | Out-String) }
+          }
+          Install-Module Pester -RequiredVersion 5.9.1 -Scope CurrentUser -Force
+          Import-Module Pester -RequiredVersion 5.9.1
+          Invoke-Pester -Path ./tests -CI -Output Detailed
+      - name: Static analysis
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $issues = @(Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error)
+          $issues | Format-Table -AutoSize
+          if ($issues.Count) { throw 'PSScriptAnalyzer reported errors' }

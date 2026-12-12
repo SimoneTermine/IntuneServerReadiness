@@ -1,0 +1,409 @@
+{
+  "SchemaVersion": "0.4",
+  "Mode": "Synthetic example / no Graph collection",
+  "GeneratedUtc": "2026-12-12T00:00:00Z",
+  "Assignments": [
+    {
+      "ObjectId": "demo-object-1",
+      "AssignmentId": "demo-assignment-1",
+      "Name": "Local administrator configuration",
+      "Workload": "Settings catalog / modern security",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-2",
+      "AssignmentId": "demo-assignment-2",
+      "Name": "Windows LAPS",
+      "Workload": "Settings catalog / modern security",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-3",
+      "AssignmentId": "demo-assignment-3",
+      "Name": "Remote Desktop settings",
+      "Workload": "Settings catalog / modern security",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-4",
+      "AssignmentId": "demo-assignment-4",
+      "Name": "Windows compliance baseline",
+      "Workload": "Compliance",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-5",
+      "AssignmentId": "demo-assignment-5",
+      "Name": "Client update ring",
+      "Workload": "Legacy configuration / update rings",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-6",
+      "AssignmentId": "demo-assignment-6",
+      "Name": "Endpoint monitoring agent",
+      "Workload": "Applications",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-7",
+      "AssignmentId": "demo-assignment-7",
+      "Name": "Secure Boot monitor",
+      "Workload": "Remediations",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Potential server membership",
+      "CheckId": "SRV-008",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-1",
+      "GroupName": "Demo Windows devices",
+      "MembershipRule": "(device.deviceOSVersion -startsWith \"10.0.2\") and (device.deviceOSType -startsWith \"Windows\") and (device.managementType -eq \"MDM\")",
+      "DynamicEvidence": "Preview build 10.0.29621 matches OS version prefix; remaining conditions and actual membership unverified",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-8",
+      "AssignmentId": "demo-assignment-8",
+      "Name": "Shared endpoint configuration",
+      "Workload": "Settings catalog / modern security",
+      "Platform": "Windows",
+      "Severity": "High",
+      "Finding": "Potential server exposure",
+      "CheckId": "SRV-005",
+      "TargetType": "allDevicesAssignmentTarget",
+      "GroupId": "",
+      "GroupName": "",
+      "MembershipRule": "",
+      "DynamicEvidence": "",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment.",
+      "TemplateFamily": "none"
+    },
+    {
+      "ObjectId": "demo-object-9",
+      "AssignmentId": "demo-assignment-9",
+      "Name": "Client security baseline",
+      "Workload": "Settings catalog / modern security",
+      "Platform": "Windows",
+      "Severity": "Info",
+      "Finding": "Documented server SKUs excluded",
+      "CheckId": "SRV-007",
+      "TargetType": "allDevicesAssignmentTarget",
+      "GroupId": "",
+      "GroupName": "",
+      "MembershipRule": "",
+      "DynamicEvidence": "",
+      "FilterMode": "exclude",
+      "FilterId": "demo-filter-1",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment.",
+      "FilterName": "Exclude server editions",
+      "FilterResult": "Documented server SKUs excluded"
+    },
+    {
+      "ObjectId": "demo-object-10",
+      "AssignmentId": "demo-assignment-10",
+      "Name": "Windows feature update",
+      "Workload": "Feature updates",
+      "Platform": "Windows",
+      "Severity": "Info",
+      "Finding": "Client / excluded preview workload",
+      "CheckId": "SRV-005",
+      "TargetType": "allDevicesAssignmentTarget",
+      "GroupId": "",
+      "GroupName": "",
+      "MembershipRule": "",
+      "DynamicEvidence": "",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Outside documented server preview workload",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-11",
+      "AssignmentId": "demo-assignment-11",
+      "Name": "Application assignment",
+      "Workload": "Applications",
+      "Platform": "Windows",
+      "Severity": "Review",
+      "Finding": "Group membership review",
+      "CheckId": "SRV-005",
+      "TargetType": "groupAssignmentTarget",
+      "GroupId": "demo-group-2",
+      "GroupName": "Demo pilot",
+      "MembershipRule": "",
+      "DynamicEvidence": "",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    },
+    {
+      "ObjectId": "demo-object-12",
+      "AssignmentId": "",
+      "Name": "Unassigned application",
+      "Workload": "Applications",
+      "Platform": "Windows",
+      "Severity": "Info",
+      "Finding": "Unassigned",
+      "CheckId": "SRV-005",
+      "TargetType": "",
+      "GroupId": "",
+      "GroupName": "",
+      "MembershipRule": "",
+      "DynamicEvidence": "",
+      "FilterMode": "none",
+      "FilterId": "",
+      "Applicability": "Not evaluated",
+      "Recommendation": "Review targeting and supported settings before server enrollment."
+    }
+  ],
+  "Coverage": [
+    {
+      "Area": "Filters",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Settings catalog / modern security",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Legacy configuration / update rings",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Compliance",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Applications",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Feature updates",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Remediations",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Role definitions",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Role assignments",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Scope tags",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Enrollment configurations",
+      "Status": "OK",
+      "Detail": "Synthetic collection record"
+    },
+    {
+      "Area": "Server devices enrollment control",
+      "Status": "Manual",
+      "Detail": "Portal verification required"
+    },
+    {
+      "Area": "Automatic MDM enrollment scope",
+      "Status": "Manual",
+      "Detail": "Portal verification required"
+    },
+    {
+      "Area": "Conditional Access",
+      "Status": "Manual",
+      "Detail": "Portal verification required"
+    },
+    {
+      "Area": "Effective targeting and RBAC",
+      "Status": "Manual",
+      "Detail": "Portal verification required"
+    },
+    {
+      "Area": "Administrative scope details",
+      "Status": "Partial",
+      "Detail": "Synthetic incomplete scope example"
+    }
+  ],
+  "Enrollment": [
+    {
+      "Name": "Demo default restriction",
+      "Priority": 0,
+      "PlatformBlocked": false,
+      "PersonalDeviceEnrollmentBlocked": true,
+      "ServerDevices": "Manual review required",
+      "Recommendation": "Check the Server devices toggle in the portal"
+    }
+  ],
+  "RoleAssignments": [
+    {
+      "Name": "Demo policy administrator",
+      "RoleDefinition": "Demo custom role",
+      "ScopeType": "resourceScope",
+      "DetailStatus": "Partial",
+      "Finding": "Incomplete administrative scope evidence",
+      "AllowedActionCount": 3,
+      "AllowedActions": "Microsoft.Intune_DeviceConfigurations_Read; Microsoft.Intune_DeviceConfigurations_Assign; Microsoft.Intune_DeviceConfigurations_Update",
+      "SensitiveActions": "Microsoft.Intune_DeviceConfigurations_Assign; Microsoft.Intune_DeviceConfigurations_Update"
+    }
+  ],
+  "RoleDefinitions": [
+    {
+      "displayName": "Demo custom role"
+    }
+  ],
+  "ScopeTags": [
+    {
+      "id": "demo-tag",
+      "displayName": "Demo server tag"
+    }
+  ],
+  "Filters": [
+    {
+      "id": "demo-filter-1",
+      "displayName": "Exclude server editions",
+      "platform": "windows10",
+      "rule": "(device.operatingSystemSKU -in [\"ServerStandard\", \"ServerDatacenter\", \"ServerStandardEval\", \"ServerDatacenterEval\", \"ServerTurbine\"])"
+    },
+    {
+      "id": "demo-filter-2",
+      "displayName": "Unused client filter",
+      "platform": "windows10",
+      "rule": "(device.operatingSystemSKU -eq \"Professional\")"
+    }
+  ],
+  "Compliance": [
+    {
+      "Name": "Windows compliance baseline",
+      "Enabled": [
+        "activeFirewallRequired",
+        "antivirusRequired"
+      ],
+      "Missing": []
+    }
+  ],
+  "UpdateRings": [
+    {
+      "ObjectId": "demo-object-5",
+      "Name": "Client update ring",
+      "Settings": {
+        "automaticUpdateMode": "autoInstallAndRebootAtMaintenanceTime",
+        "qualityUpdatesDeferralPeriodInDays": 1,
+        "deadlineForQualityUpdatesInDays": 2,
+        "deadlineGracePeriodInDays": 1,
+        "postponeRebootUntilAfterDeadline": false
+      }
+    }
+  ],
+  "Preflight": {
+    "SchemaVersion": "preflight-1",
+    "Checks": [
+      {
+        "CheckId": "LOCAL-002",
+        "Status": "Blocker",
+        "Title": "Installation type",
+        "Evidence": "Server Core (synthetic example)",
+        "Action": "Use Desktop Experience; Server Core is not supported."
+      },
+      {
+        "CheckId": "LOCAL-004",
+        "Status": "Passed",
+        "Title": "Nonproduction use",
+        "Evidence": "Operator confirmed nonproduction use (synthetic example)",
+        "Action": "Confirm persistence and single-session separately."
+      }
+    ]
+  }
+}
