@@ -1,5 +1,5 @@
 #Requires -Version 5.1
-#Local, read-only observations: no host name, account, domain or tenant identifiers are exported.
+#Local, read-only observations (no host name, account, domain or tenant identifiers are exported)
 
 [CmdletBinding()]
 param([string]$OutputPath='./ServerPreflight.json',[switch]$ConfirmNonProduction)
