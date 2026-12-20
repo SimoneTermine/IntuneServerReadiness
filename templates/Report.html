@@ -1,61 +1,1662 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Intune Server Readiness | Endpoint Ninja</title><style>
-:root{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--line:#dce4ef;--text:#142b45;--muted:#60748b;--blue:#1262c0;--cyan:#00a7c7;--nav:#102d4b;--amber:#9a5c04;--red:#b42539;--green:#167653;--shadow:0 3px 14px #18334c09}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Segoe UI',system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#eaf3ff;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px}.brand strong{font-size:17px;line-height:1.15;display:block}.brand small{color:#8fbbd8}.brand .logo{width:44px;height:44px;background:#1a507b;border:1px solid #538bbb;border-radius:12px;display:grid;place-items:center;color:#8feaff}.nav-label{font-size:11px;letter-spacing:1.5px;color:#90b3d2;margin:18px 10px 8px;font-weight:700}nav button{display:flex;gap:11px;align-items:center;width:100%;border:0;border-radius:7px;background:transparent;color:#bfd0e3;padding:11px 12px;text-align:left;margin:3px 0}nav button:hover,nav button.active{background:#234c72;color:#fff}nav button.active{box-shadow:inset 3px 0 #53d9ec}.sidebar .foot{margin:30px 10px;color:#a8bed3;font-size:12px}.icon{width:19px;height:19px;vertical-align:middle;flex:none;stroke-width:1.7}.logo .icon{width:27px;height:27px}main{min-width:0;padding:26px 34px 40px;max-width:1800px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700}h1{font-size:29px;letter-spacing:-.7px;line-height:1.2;margin:5px 0}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:0 0 8px}p{margin:6px 0}.muted{color:var(--muted)}.chip{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;white-space:nowrap}.chip.high,.chip.failed{background:#fff0f2;color:#a32136;border-color:#f5c5ce}.chip.review,.chip.manual,.chip.partial,.chip.skipped{background:#fff6e3;color:#8c5300;border-color:#f0d7a3}.chip.info,.chip.ok{background:#e8f7f0;color:#16694a;border-color:#b9e2cd}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.control{padding:9px 13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:inline-flex;align-items:center;gap:8px}.alert{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;border:1px solid #e8c98c;background:#fff8e9;border-radius:10px;margin-bottom:19px;color:#81510a}.alert strong{display:block;color:#714200}.alert .icon{width:23px;height:23px}.alert.neutral{background:#edf5ff;border-color:#c3dafa;color:#24527f}.alert.neutral strong{color:#143d6e}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0}.panel,.kpi{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.kpi{padding:17px;min-width:0}.kpi .kicon{width:35px;height:35px;border-radius:9px;background:#e8f1fd;color:var(--blue);display:grid;place-items:center;margin-bottom:10px}.kpi:nth-child(2) .kicon{color:var(--red);background:#fff0f2}.kpi:nth-child(3) .kicon{color:var(--amber);background:#fff5e0}.kpi:nth-child(4) .kicon{color:var(--green);background:#e8f7f0}.num{font-size:32px;font-weight:720;letter-spacing:-1px;line-height:1.2;margin:5px 0}.kpi small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}.panel{padding:20px;margin-bottom:18px;min-width:0}.grid2 .panel{margin:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-title h2{margin-bottom:3px}.donutwrap{display:flex;align-items:center;gap:26px;padding:18px 3px 7px}.donut{flex:none;width:142px;height:142px;border-radius:50%;display:grid;place-items:center;position:relative;background:#dce4ef}.donut:before{content:'';position:absolute;inset:17px;background:var(--panel);border-radius:50%}.donut div{z-index:1;text-align:center}.donut b{font-size:30px;display:block;line-height:1.1}.donut small{font-size:11px;color:var(--muted)}.legend{flex:1;min-width:0}.legend-row{display:flex;align-items:center;gap:8px;padding:6px 0}.dot{width:10px;height:10px;border-radius:3px;flex:none}.legend-row b{margin-left:auto}.bar-row{margin:11px 0}.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:12px}.bar{height:8px;background:#e5edf6;border-radius:6px;overflow:hidden;margin-top:5px}.fill{height:100%;background:linear-gradient(90deg,#1765bd,#36b5d3);border-radius:6px}.finding{border:1px solid var(--line);border-left:4px solid #d5a047;border-radius:9px;padding:15px;margin:10px 0;display:flex;gap:13px;align-items:flex-start}.finding.high{border-left-color:#bf3348}.finding .icon{color:var(--amber)}.finding.high .icon{color:var(--red)}.finding-body{flex:1;min-width:0}.finding strong{font-size:15px}.text-link{color:var(--blue);border:0;background:transparent;padding:4px 0;font-weight:650}.text-link:hover{text-decoration:underline}.scroll{overflow:auto;max-height:680px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:105px}th{position:sticky;top:0;background:#eaf0f8;color:#3d5571;z-index:1;font-size:11px;text-transform:uppercase;letter-spacing:.3px}tr:nth-child(even){background:#f8fafd}tr:hover td{background:#eef5ff}td .chip{margin:0}.filterbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.filterbar input{flex:1;min-width:210px}.filterbar input,.filterbar select{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px 12px}details{border:1px solid var(--line);border-radius:9px;margin:10px 0;background:var(--panel);overflow:hidden}summary{cursor:pointer;padding:13px 15px;font-weight:650;display:list-item}summary:hover{background:#eef5ff}.detail-body{padding:0 15px 15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0f8;border-radius:7px;padding:12px;font:12px/1.6 Consolas,monospace}footer{margin-top:22px;color:var(--muted);font-size:11px}.section[hidden]{display:none}.section>p{margin:0 0 15px}.empty{padding:16px;color:var(--muted)}body.dark{color-scheme:dark;--bg:#101d2c;--panel:#182a3e;--line:#314962;--text:#e5effb;--muted:#a3b8cf;--blue:#79baff;--shadow:none}body.dark th,body.dark pre{background:#20364c;color:#d4e5f6}body.dark tr:nth-child(even){background:#1c3045}body.dark tr:hover td,body.dark summary:hover{background:#273c53}body.dark .bar{background:#30465d}body.dark .alert{background:#3a3020;color:#f5dbad;border-color:#6e5330}body.dark .alert strong{color:#ffdc94}body.dark .alert.neutral{background:#203a56;border-color:#31597c;color:#c7e4ff}body.dark .alert.neutral strong{color:#d8ecff}@media(max-width:1050px){.layout{grid-template-columns:195px minmax(0,1fr)}main{padding:22px}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:660px){.layout{display:block}.sidebar{position:static;height:auto;padding:12px}.brand{padding-bottom:8px}.nav-label,.sidebar .foot{display:none}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}.top{align-items:flex-start;flex-direction:column}main{padding:16px}.kpis{gap:9px}.kpi{padding:13px}.donutwrap{gap:12px}.donut{width:110px;height:110px}}@media print{.layout{display:block}.sidebar,.toolbar,.filterbar,.text-link{display:none!important}main{max-width:none;padding:0}.section[hidden]{display:block}.panel,.kpi{box-shadow:none;break-inside:avoid}.scroll{max-height:none;overflow:visible}.section{break-before:page}#overview{break-before:auto}th{position:static}}
-.chip.blocker,.chip.high-risk{background:#fff0f2;color:#a32136;border-color:#f5c5ce}.chip.warning,.chip.manual{background:#fff6e3;color:#8c5300;border-color:#f0d7a3}.chip.passed{background:#e8f7f0;color:#16694a;border-color:#b9e2cd}.chip.not-applicable{background:#edf1f7;color:#526780}.action-card{border:1px solid var(--line);border-left:4px solid #8195ae;border-radius:10px;margin:12px 0;padding:16px;background:var(--panel)}.action-card.blocker,.action-card.high-risk{border-left-color:#c5364b}.action-card.warning{border-left-color:#e1a33f}.action-card.passed{border-left-color:#168369}.action-card .heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.action-card .heading h3{margin:0;flex:1}.action-card dl{display:grid;grid-template-columns:125px minmax(0,1fr);gap:8px 14px;margin:12px 0 0}.action-card dt{color:var(--muted);font-weight:650}.action-card dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.statusbar{height:10px;display:flex;overflow:hidden;border-radius:5px;background:var(--line);margin:7px 0 14px}.statusbar span{display:block;height:100%}.status-alert{border-left:4px solid var(--amber)}.status-alert.blocked{border-left-color:var(--red);background:#fff0f2;border-color:#efb9c3;color:#8f2337}.status-alert.blocked strong{color:#8f2337}body.dark .status-alert.blocked{background:#402634;border-color:#925464;color:#ffc8d2}body.dark .status-alert.blocked strong{color:#ffc8d2}.readiness-kpis .kpi:nth-child(1) .kicon,.readiness-kpis .kpi:nth-child(2) .kicon{color:var(--red);background:#fff0f2}.readiness-kpis .kpi:nth-child(4) .kicon{color:#526780;background:#edf1f7}.readiness-kpis .kpi:nth-child(1) .num,.readiness-kpis .kpi:nth-child(2) .num{color:var(--red)}body.dark .readiness-kpis .kpi:nth-child(1) .num,body.dark .readiness-kpis .kpi:nth-child(2) .num{color:#ffabb8}.action-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}.action-preview .finding{margin:0}.action-preview .finding .chip{flex:none}@media(max-width:660px){.action-card dl{display:block}.action-card dt{margin-top:8px}}
-</style></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo" id="brandIcon"></div><div><strong>Endpoint Ninja</strong><small>Server readiness</small></div></div><div class="nav-label">ASSESSMENT</div><nav id="nav" aria-label="Report sections"></nav><div class="foot">v0.4.1-preview<br>Read-only • Offline report<br><br>Confidential assessment data. Review before sharing.</div></aside><main><div class="top"><div><div class="eyebrow">Microsoft Intune / Windows Server</div><h1 id="pageTitle">Assessment overview</h1><p class="muted" id="metadata"></p></div><div class="toolbar"><span class="chip">PREVIEW</span><button class="control" id="theme" type="button">Theme</button><button class="control" id="print" type="button">Print</button></div></div><div id="alerts"></div><div id="sections"></div><footer>Endpoint Ninja · Intune Server Readiness · No external assets or telemetry. Findings describe evidence and potential exposure, not a readiness certification.</footer></main></div><noscript>JavaScript is required to view this offline dashboard. CSV and JSON exports remain available.</noscript><script id="evidence" type="application/octet-stream">__EVIDENCE_BASE64__</script><script>
-'use strict';
-const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(document.getElementById('evidence').textContent.trim()),c=>c.charCodeAt(0))));
-const A=D.Assignments||[], C=D.Coverage||[], R=D.RoleAssignments||[], E=D.Enrollment||[], F=D.Filters||[], CO=D.Compliance||[];
-const paths={server:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',alert:'<path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3h.01"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/>',filter:'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',shield:'<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',key:'<circle cx="8" cy="9" r="5"/><path d="m12 13 8 8m-4-4 3-3m-6 1 3-3"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>'};
-function icon(k){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[k]||paths.file)+'</svg>'}
-const $=id=>document.getElementById(id); const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n};
-function node(parent,tag,cls,txt){const n=el(tag,cls,txt);parent.append(n);return n}function addIcon(p,k){const n=el('span');n.innerHTML=icon(k);p.append(n)}function chip(p,s){const cls=['high','review','info','ok','failed','partial','manual','skipped','blocker','high risk','warning','passed','not applicable'].includes(String(s).toLowerCase())?String(s).toLowerCase().replace(/ /g,'-'):'';node(p,'span','chip '+cls,s||'Unknown')}
-const Q=D.Readiness||[];
-const unique=(arr,fn)=>new Set(arr.map(fn).filter(Boolean)).size;const count=(arr,fn)=>arr.reduce((o,x)=>{const k=fn(x)||'Unknown';o.set(k,(o.get(k)||0)+1);return o},new Map());const sorted=m=>[...m].sort((a,b)=>b[1]-a[1]);
-const tabs=[['overview','Assessment overview','grid'],['readiness','Pre-enrollment readiness','shield'],['findings','Findings','alert'],['groups','Group targeting','users'],['policies','Policy inventory','file'],['filters','Assignment filters','filter'],['enrollment','Enrollment','server'],['compliance','Compliance checks','shield'],['rbac','Administrative access','key'],['coverage','Collection coverage','check']];
-$('brandIcon').innerHTML=icon('server');$('theme').innerHTML=icon('sun')+' Theme';$('print').innerHTML=icon('print')+' Print';$('theme').onclick=()=>document.body.classList.toggle('dark');$('print').onclick=()=>window.print();$('metadata').textContent=[D.Mode||'Evidence snapshot','Collected: '+(D.GeneratedUtc||'Unknown')].join(' · ');
-function go(id){for(const [k,t] of tabs){$(k).hidden=k!==id;const b=$('nav-'+k);b.classList.toggle('active',k===id);if(k===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')} $('pageTitle').textContent=tabs.find(x=>x[0]===id)[1];window.scrollTo(0,0)}
-for(const [k,t,i] of tabs){const b=node($('nav'),'button','','');b.id='nav-'+k;b.type='button';addIcon(b,i);node(b,'span','',t==='Assessment overview'?'Overview':t);b.onclick=()=>go(k);const s=node($('sections'),'section','section');s.id=k;s.hidden=k!=='overview'}
-function alert(p,title,description,neutral=false){const a=node(p,'div','alert'+(neutral?' neutral':''));addIcon(a,neutral?'shield':'alert');const b=node(a,'div');node(b,'strong','',title);node(b,'div','',description);return a}
-alert($('alerts'),'Assessment of potential exposure','Windows Server management is in Insider Preview. Group membership, settings applicability, exclusion precedence and effective administrative rights require validation.',true);
-if(D.Anonymized)alert($('alerts'),'Redacted report','Names, identifiers, rule text and free-form details have been removed or replaced. Review original evidence locally.');
-if(C.some(x=>x.Status!=='OK'))alert($('alerts'),'Review collection coverage','Some controls are manual, skipped or incomplete. A successful collection does not establish that a tenant is ready.');
-function panel(p,title,sub){const b=node(p,'div','panel');node(b,'h2','',title);if(sub)node(b,'p','muted',sub);return b}
-function kpis(p,items){const b=node(p,'div','kpis');for(const [label,num,detail,ic] of items){const k=node(b,'div','kpi');const i=node(k,'div','kicon');addIcon(i,ic);node(k,'div','muted',label);node(k,'div','num',num);node(k,'small','',detail)}}
-function table(p,rows,cols,search=false){let subset=rows.slice();const box=node(p,'div');let query,sev,work;
- if(search){const bar=node(box,'div','filterbar');query=node(bar,'input');query.type='search';query.placeholder='Search evidence…';query.setAttribute('aria-label','Search evidence');if(rows.some(r=>r.Severity)){sev=node(bar,'select');sev.setAttribute('aria-label','Severity');for(const v of ['All severities','High','Review','Info'])node(sev,'option','',v)}if(rows.some(r=>r.Workload)){work=node(bar,'select');work.setAttribute('aria-label','Workload');for(const v of ['All workloads',...Array.from(new Set(rows.map(r=>r.Workload).filter(Boolean))).sort()])node(work,'option','',v)}}
- const status=node(box,'p','muted');const sc=node(box,'div','scroll');const t=node(sc,'table');const tr=node(node(t,'thead'),'tr');for(const c of cols)node(tr,'th','',Array.isArray(c)?c[1]:c);const body=node(t,'tbody');
- function render(){body.replaceChildren();let filtered=subset.filter(r=>(!query||JSON.stringify(r).toLowerCase().includes(query.value.toLowerCase()))&&(!sev||sev.selectedIndex===0||r.Severity===sev.value)&&(!work||work.selectedIndex===0||r.Workload===work.value));status.textContent=filtered.length+' of '+rows.length+' records';for(const r of filtered){const line=node(body,'tr');for(const c of cols){const key=Array.isArray(c)?c[0]:c;const td=node(line,'td');const v=r[key];if(['Status','Severity'].includes(key))chip(td,v);else td.textContent=Array.isArray(v)?v.join('; '):(v===null||v===undefined||v===''?'—':String(v))}}if(!filtered.length){const td=node(node(body,'tr'),'td','empty','No records available. Check coverage.');td.colSpan=cols.length}}
- if(query)query.oninput=render;if(sev)sev.onchange=render;if(work)work.onchange=render;render();return box}
-function bars(p,entries){const max=Math.max(1,...entries.map(x=>x[1]));for(const [label,val] of entries){const r=node(p,'div','bar-row');const l=node(r,'div','bar-label');node(l,'span','',label);node(l,'b','',val);const b=node(r,'div','bar');node(b,'div','fill').style.width=(val/max*100)+'%'}}
-function donut(p,entries){const wrap=node(p,'div','donutwrap');const d=node(wrap,'div','donut');const total=entries.reduce((n,x)=>n+x[1],0);let offset=0;const segments=[];for(const [label,n,color] of entries){if(n){segments.push(color+' '+offset+'% '+(offset+n/Math.max(1,total)*100)+'%');offset+=n/Math.max(1,total)*100}}if(segments.length)d.style.background='conic-gradient('+segments.join(',')+')';const inner=node(d,'div');node(inner,'b','',total);node(inner,'small','', 'Records');const legend=node(wrap,'div','legend');for(const [label,n,color] of entries){const r=node(legend,'div','legend-row');node(r,'span','dot').style.background=color;node(r,'span','',label);node(r,'b','',n)}}
-function finding(p,title,desc,detail,high,target){const f=node(p,'div','finding'+(high?' high':''));addIcon(f,'alert');const b=node(f,'div','finding-body');node(b,'strong','',title);node(b,'p','muted',desc);if(detail)node(b,'p','',detail);if(target){const btn=node(b,'button','text-link','View evidence →');btn.onclick=()=>go(target)}chip(f,high?'High':'Review')}
-const groups=new Map();for(const r of A){if(!r.GroupId)continue;if(!groups.has(r.GroupId))groups.set(r.GroupId,{name:r.GroupName||r.GroupId,rule:r.MembershipRule||'',evidence:r.DynamicEvidence||'Not evaluated',rows:[]});groups.get(r.GroupId).rows.push(r)}
-const grouped=[...groups.values()].sort((a,b)=>b.rows.length-a.rows.length);const high=A.filter(r=>r.Severity==='High'),reviews=A.filter(r=>r.Severity==='Review');const failed=C.filter(x=>['Failed','Partial'].includes(x.Status));const incomplete=R.filter(x=>x.Finding==='Incomplete administrative scope evidence');
-const overview=$('overview');
-const order=['Blocker','High risk','Warning','Manual','Passed','Not applicable'];const colors={'Blocker':'#a32136','High risk':'#d55260','Warning':'#e1a33f','Manual':'#8195ae','Passed':'#168369','Not applicable':'#cbd5e1'};
-const totals=Object.fromEntries(order.map(s=>[s,Q.filter(q=>q.Status===s).length]));
-const ordered=Q.slice().sort((a,b)=>order.indexOf(a.Status)-order.indexOf(b.Status));
-const reviewStatus=totals.Blocker?'Blockers detected':(!Q.length||totals['High risk']||totals.Warning||totals.Manual)?'Review required before enrollment':'No issues detected within assessed scope';
-alert(overview,reviewStatus,'Nonproduction preview only. '+totals.Blocker+' confirmed blocker(s), '+totals['High risk']+' potential high-risk finding(s), '+totals.Warning+' warning(s) and '+totals.Manual+' manual check(s). No readiness certification.',false).classList.add('status-alert',totals.Blocker?'blocked':'review');
-const pre=$('readiness');alert(pre,reviewStatus,'Resolve confirmed blockers; assess high risks and warnings; complete manual checks before allowing pilot enrollment.',false).classList.add('status-alert',totals.Blocker?'blocked':'review');
-kpis(pre,[['Blockers',totals.Blocker,'Confirmed local prerequisite failures','alert'],['High risks',totals['High risk'],'Potential security or policy exposure','shield'],['Warnings',totals.Warning,'Configuration review required','alert'],['Manual checks',totals.Manual,'Evidence or validation missing','check']]);pre.querySelector('.kpis').classList.add('readiness-kpis');
-const urgent=ordered.filter(q=>['Blocker','High risk'].includes(q.Status));if(urgent.length){const p=panel(pre,'Resolve first','Confirmed blockers and potential high-risk findings. The complete plan is below.');const wrap=node(p,'div','action-preview');for(const q of urgent.slice(0,4)){const f=node(wrap,'div','finding high');addIcon(f,'alert');const body=node(f,'div','finding-body');node(body,'strong','',q.Title);node(body,'p','muted',q.Object||q.Category);node(body,'p','',q.Action);chip(f,q.Status)}if(urgent.length>4)node(p,'p','muted',(urgent.length-4)+' additional high-priority records in the action plan.');}
-const rdGrid=node(pre,'div','grid2');donut(panel(rdGrid,'Check distribution','Counts of readiness records, not an overall score'),order.map(s=>[s,totals[s],colors[s]]));
-const catPanel=panel(rdGrid,'Readiness by category','Status distribution within each category');for(const cat of [...new Set(Q.map(q=>q.Category))]){const rows=Q.filter(q=>q.Category===cat);const row=node(catPanel,'div','bar-label');node(row,'span','',cat);node(row,'b','',rows.length+' checks');const bar=node(catPanel,'div','statusbar');for(const st of order){const n=rows.filter(q=>q.Status===st).length;if(n){const segment=node(bar,'span');segment.style.width=(100*n/rows.length)+'%';segment.style.background=colors[st];segment.title=st+': '+n;}}}
-const ap=panel(pre,'Priority action plan','Evidence, impact, recommended action and portal location. Statuses are scoped to each check.');const controls=node(ap,'div','filterbar');const sr=node(controls,'input');sr.type='search';sr.placeholder='Search action plan…';sr.setAttribute('aria-label','Search action plan');const ss=node(controls,'select');ss.setAttribute('aria-label','Readiness status');for(const st of ['All statuses',...order])node(ss,'option','',st);const cs=node(controls,'select');cs.setAttribute('aria-label','Readiness category');for(const c of ['All categories',...new Set(Q.map(q=>q.Category))])node(cs,'option','',c);const results=node(ap,'p','muted');const actionList=node(ap,'div');function renderPlan(){actionList.replaceChildren();const visible=ordered.filter(q=>(ss.selectedIndex===0||q.Status===ss.value)&&(cs.selectedIndex===0||q.Category===cs.value)&&JSON.stringify(q).toLowerCase().includes(sr.value.toLowerCase()));results.textContent=visible.length+' of '+Q.length+' checks';for(const q of visible){const card=node(actionList,'article','action-card '+String(q.Status).toLowerCase().replace(/ /g,'-'));const header=node(card,'div','heading');addIcon(header,['Blocker','High risk','Warning'].includes(q.Status)?'alert':q.Status==='Passed'?'check':'shield');node(header,'h3','',q.Title);chip(header,q.Status);node(card,'p','muted',[q.CheckId,q.Category,q.Object].filter(Boolean).join(' · '));const dl=node(card,'dl');for(const [label,value] of [['Evidence',q.Evidence],['Potential impact',q.Impact],['Recommended action',q.Action],['Where to configure',q.Portal]]){node(dl,'dt','',label);node(dl,'dd','',value||'—')}if(q.Reference&&q.Reference.startsWith('https://learn.microsoft.com/')){const ref=node(node(card,'p'),'a','','Microsoft documentation');ref.href=q.Reference;ref.target='_blank';ref.rel='noopener noreferrer'}}if(!visible.length)node(actionList,'p','muted','No matching readiness records. Review collection coverage.');}sr.oninput=ss.onchange=cs.onchange=renderPlan;renderPlan();
-const preBtn=node(overview,'button','control','Open pre-enrollment readiness →');preBtn.onclick=()=>go('readiness');
-kpis(overview,[['Objects inventoried',unique(A,r=>r.ObjectId),'Distinct objects represented in assignment evidence','file'],['High-priority rows',high.length,'Potential exposure, not confirmed application','alert'],['Review rows',reviews.length,'Assignment evidence requiring review','filter'],['Collected areas',C.filter(x=>x.Status==='OK').length,'Collection status, not a readiness score','check']]);
-const charts=node(overview,'div','grid2');donut(panel(charts,'Collection coverage','Area-level status'),[['Collected',C.filter(x=>x.Status==='OK').length,'#168369'],['Manual',C.filter(x=>x.Status==='Manual').length,'#e1a33f'],['Skipped',C.filter(x=>x.Status==='Skipped').length,'#8195ae'],['Failed / partial',failed.length,'#c5364b'],['Other',C.filter(x=>!['OK','Manual','Skipped','Failed','Partial'].includes(x.Status)).length,'#526780']]);bars(panel(charts,'Workload inventory','Distinct object count by workload'),sorted(count([...new Map(A.filter(r=>r.ObjectId).map(r=>[r.Workload+'|'+r.ObjectId,r])).values()],r=>r.Workload)));
-const priorities=panel(overview,'Priority review','Grouped evidence to investigate before server enrollment');for(const g of grouped.filter(x=>x.rows.some(r=>r.Finding==='Potential server membership'))){finding(priorities,g.name,g.rows.length+' related assignment records',g.evidence,false,'groups')}for(const r of high.slice(0,8))finding(priorities,r.Name,r.Finding,r.Recommendation,true,'policies');if(incomplete.length)finding(priorities,'Administrative scope evidence incomplete',incomplete.length+' role assignments','Verify member groups, scope groups, tags and privileges.',false,'rbac');const broad=A.filter(r=>r.Finding==='Broad targeting; template metadata missing'||r.Finding==='Enrollment template applicability review');if(broad.length)finding(priorities,'Broad targeting needs policy classification',broad.length+' assignment records','Verify the Graph template metadata and supported settings.',false,'policies');const complianceReview=CO.filter(r=>Array.isArray(r.Enabled)&&r.Enabled.length);if(complianceReview.length)finding(priorities,'Compliance settings outside the preview',complianceReview.length+' policies with excluded checks enabled','Review assignments before enrolling Windows Server.','', 'compliance');if(failed.length)finding(priorities,'Incomplete collection',failed.length+' areas failed or partial','Check Graph permissions and retry collection.',false,'coverage');if(!priorities.querySelector('.finding'))node(priorities,'p','muted','No priority entries from the implemented rules. Manual checks may remain.');
-const findings=$('findings');bars(panel(findings,'Finding distribution','Assignment rows; grouped findings do not establish effective exposure'),sorted(count(A,r=>r.Finding)));table(panel(findings,'Review evidence'),A.filter(r=>r.Severity!=='Info'),[['Severity','Priority'],'CheckId','Name','Workload','GroupName','Finding','Recommendation'],true);
-const gp=$('groups');bars(panel(gp,'Assignment relationships','All related assignment rows, including exclusions and inventory-only entries'),grouped.map(g=>[g.name,g.rows.length]));const gdetails=panel(gp,'Group evidence','Review once per group, then inspect each related configuration.');for(const g of grouped){const d=node(gdetails,'details');node(d,'summary','',g.name+' · '+g.rows.length+' related rows');const b=node(d,'div','detail-body');node(b,'p','',g.evidence);if(g.rule)node(b,'pre','',g.rule);table(b,g.rows,['Severity','Name','Workload','TargetType','FilterMode','Finding','Applicability']);}
-const pol=$('policies');table(panel(pol,'Assignment evidence','Search by object, group, workload or finding. Each row represents an assignment or an unassigned object.'),A,['Severity','Name','Workload','TemplateFamily','TemplateDisplayName','Technologies','Platform','Intent','TargetType','GroupName','FilterMode','FilterName','FilterResult','Finding','Applicability','Recommendation'],true);
-const fil=$('filters');if(D.LegacySource)alert(fil,'Legacy snapshot','The v0.2 evidence did not export the full filter inventory. Counts below describe only embedded filter evidence. Run live collection for complete inventory.');const used=new Set(A.filter(r=>r.FilterId&&r.FilterId!=='00000000-0000-0000-0000-000000000000'&&['include','exclude'].includes(r.FilterMode)).map(r=>r.FilterId));kpis(fil,[['Filters in evidence',D.LegacySource?'Unknown':F.length,'Legacy evidence may omit inventory','filter'],['Referenced IDs',used.size,'Include/exclude assignments only','file'],['Unreferenced filters',D.LegacySource?'Unknown':F.filter(f=>!used.has(f.id)).length,'Within collected evidence only','check'],['Unresolved rows',A.filter(r=>r.Finding==='Unresolved assignment filter').length,'Review missing filter properties','alert']]);table(panel(fil,'Filter inventory'),F.map(f=>({...f,References:A.filter(r=>r.FilterId===f.id&&['include','exclude'].includes(r.FilterMode)).length})),[['displayName','Name'],'platform','rule','References'],true);
-const en=$('enrollment');alert(en,'Server devices control remains manual','The blockedSkus field alone does not establish the portal Server devices setting. Verify priority, assignments and ownership restrictions.');table(panel(en,'Windows platform restrictions'),E,['Name','Priority','PlatformBlocked','PersonalDeviceEnrollmentBlocked','BlockedSkus','ServerDevices','Recommendation']);table(panel(en,'Enrollment assignment evidence'),A.filter(r=>r.Workload==='Enrollment configurations'),['Name','TargetType','GroupName','FilterMode','Finding']);
-const co=$('compliance');alert(co,'Preview compliance limitations','Firewall, antivirus, antispyware and Configuration Manager compliance evaluation are excluded from the documented preview. True values are review evidence only; check targeting.');table(panel(co,'Compliance settings evidence'),CO,['Name','Enabled','Missing']);if(!CO.length)node(co,'p','muted','No detailed compliance setting evidence in this snapshot. Run live collection.');
-const up=panel($('readiness'),'Update ring evidence','Read-only settings from documented update ring properties; effective targeting is not computed.');table(up,(D.UpdateRings||[]).map(r=>({Name:r.Name,...r.Settings})),['Name','automaticUpdateMode','qualityUpdatesDeferralPeriodInDays','deadlineForQualityUpdatesInDays','deadlineGracePeriodInDays','postponeRebootUntilAfterDeadline'],true);
-const rb=$('rbac');kpis(rb,[['Role definitions',D.Anonymized?'Redacted':(D.RoleDefinitions||[]).length,'Definitions collected','key'],['Role assignments',R.length,'Administrative assignment records','users'],['Incomplete scope',incomplete.length,'Scope evidence requires review','alert'],['Scope tags',D.Anonymized?'Redacted':(D.ScopeTags||[]).length,'Inventory only','filter']]);alert(rb,'Permissions are not effective access','Allowed and denied action strings are role-definition evidence. Membership, scope tag inheritance, Entra roles and Azure RBAC are not resolved into effective rights.',true);const rp=panel(rb,'Administrative assignments');for(const r of R){const d=node(rp,'details');node(d,'summary','',r.Name+' · '+(r.RoleDefinition||'Unknown role'));const b=node(d,'div','detail-body');node(b,'p','',r.Finding||'Review assignment');table(b,[r],['ScopeType','AdminGroups','Members','ScopeGroups','ResourceScopes','ScopeMembers','ScopeTags','ScopeTagNames','DetailStatus','MissingFields','AllowedActionCount']);node(b,'h3','', 'Sensitive action patterns (heuristic)');node(b,'pre','',r.SensitiveActions||'No matching action evidence');node(b,'h3','', 'All allowed action strings');node(b,'pre','',r.AllowedActions||'Not available');node(b,'h3','', 'Denied action strings');node(b,'pre','',r.DeniedActions||'None returned / not available')}
-table(panel(rb,'Scope tag inventory'),D.ScopeTags||[],[['displayName','Name'],'id','isBuiltIn'],true);const cv=$('coverage');table(panel(cv,'Collection and manual checks','A status of OK refers to collection only.'),C,['Area','Status','Detail'],true);const refs=panel(cv,'Documentation');for(const [label,url] of [['Windows Server management (Insider preview)','https://learn.microsoft.com/en-us/intune/solutions/end-to-end-guides/windows-server-endpoints-get-started'],['Assignment filter properties','https://learn.microsoft.com/en-us/intune/fundamentals/filters/ref-device-properties'],['Role-based access control','https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview']]){const a=node(node(refs,'p'),'a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
-go('overview');
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Intune Server Readiness | Endpoint Ninja</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --panel: #fff;
+        --line: #dce4ef;
+        --text: #142b45;
+        --muted: #60748b;
+        --blue: #1262c0;
+        --cyan: #00a7c7;
+        --nav: #102d4b;
+        --amber: #9a5c04;
+        --red: #b42539;
+        --green: #167653;
+        --shadow: 0 3px 14px #18334c09;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: var(--blue);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 244px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--nav);
+        color: #eaf3ff;
+        padding: 24px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 8px 26px;
+      }
+      .brand strong {
+        font-size: 17px;
+        line-height: 1.15;
+        display: block;
+      }
+      .brand small {
+        color: #8fbbd8;
+      }
+      .brand .logo {
+        width: 44px;
+        height: 44px;
+        background: #1a507b;
+        border: 1px solid #538bbb;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #8feaff;
+      }
+      .nav-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: #90b3d2;
+        margin: 18px 10px 8px;
+        font-weight: 700;
+      }
+      nav button {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        width: 100%;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: #bfd0e3;
+        padding: 11px 12px;
+        text-align: left;
+        margin: 3px 0;
+      }
+      nav button:hover,
+      nav button.active {
+        background: #234c72;
+        color: #fff;
+      }
+      nav button.active {
+        box-shadow: inset 3px 0 #53d9ec;
+      }
+      .sidebar .foot {
+        margin: 30px 10px;
+        color: #a8bed3;
+        font-size: 12px;
+      }
+      .icon {
+        width: 19px;
+        height: 19px;
+        vertical-align: middle;
+        flex: none;
+        stroke-width: 1.7;
+      }
+      .logo .icon {
+        width: 27px;
+        height: 27px;
+      }
+      main {
+        min-width: 0;
+        padding: 26px 34px 40px;
+        max-width: 1800px;
+        width: 100%;
+        margin: auto;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        line-height: 1.2;
+        margin: 5px 0;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 15px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 650;
+        font-size: 11px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 3px 9px;
+        white-space: nowrap;
+      }
+      .chip.high,
+      .chip.failed {
+        background: #fff0f2;
+        color: #a32136;
+        border-color: #f5c5ce;
+      }
+      .chip.review,
+      .chip.manual,
+      .chip.partial,
+      .chip.skipped {
+        background: #fff6e3;
+        color: #8c5300;
+        border-color: #f0d7a3;
+      }
+      .chip.info,
+      .chip.ok {
+        background: #e8f7f0;
+        color: #16694a;
+        border-color: #b9e2cd;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .control {
+        padding: 9px 13px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 18px;
+        border: 1px solid #e8c98c;
+        background: #fff8e9;
+        border-radius: 10px;
+        margin-bottom: 19px;
+        color: #81510a;
+      }
+      .alert strong {
+        display: block;
+        color: #714200;
+      }
+      .alert .icon {
+        width: 23px;
+        height: 23px;
+      }
+      .alert.neutral {
+        background: #edf5ff;
+        border-color: #c3dafa;
+        color: #24527f;
+      }
+      .alert.neutral strong {
+        color: #143d6e;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin: 18px 0;
+      }
+      .panel,
+      .kpi {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        box-shadow: var(--shadow);
+      }
+      .kpi {
+        padding: 17px;
+        min-width: 0;
+      }
+      .kpi .kicon {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+        background: #e8f1fd;
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        margin-bottom: 10px;
+      }
+      .kpi:nth-child(2) .kicon {
+        color: var(--red);
+        background: #fff0f2;
+      }
+      .kpi:nth-child(3) .kicon {
+        color: var(--amber);
+        background: #fff5e0;
+      }
+      .kpi:nth-child(4) .kicon {
+        color: var(--green);
+        background: #e8f7f0;
+      }
+      .num {
+        font-size: 32px;
+        font-weight: 720;
+        letter-spacing: -1px;
+        line-height: 1.2;
+        margin: 5px 0;
+      }
+      .kpi small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 5px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        margin: 18px 0;
+      }
+      .panel {
+        padding: 20px;
+        margin-bottom: 18px;
+        min-width: 0;
+      }
+      .grid2 .panel {
+        margin: 0;
+      }
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .panel-title h2 {
+        margin-bottom: 3px;
+      }
+      .donutwrap {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 18px 3px 7px;
+      }
+      .donut {
+        flex: none;
+        width: 142px;
+        height: 142px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        position: relative;
+        background: #dce4ef;
+      }
+      .donut:before {
+        content: "";
+        position: absolute;
+        inset: 17px;
+        background: var(--panel);
+        border-radius: 50%;
+      }
+      .donut div {
+        z-index: 1;
+        text-align: center;
+      }
+      .donut b {
+        font-size: 30px;
+        display: block;
+        line-height: 1.1;
+      }
+      .donut small {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .legend {
+        flex: 1;
+        min-width: 0;
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        flex: none;
+      }
+      .legend-row b {
+        margin-left: auto;
+      }
+      .bar-row {
+        margin: 11px 0;
+      }
+      .bar-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+      }
+      .bar {
+        height: 8px;
+        background: #e5edf6;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 5px;
+      }
+      .fill {
+        height: 100%;
+        background: linear-gradient(90deg, #1765bd, #36b5d3);
+        border-radius: 6px;
+      }
+      .finding {
+        border: 1px solid var(--line);
+        border-left: 4px solid #d5a047;
+        border-radius: 9px;
+        padding: 15px;
+        margin: 10px 0;
+        display: flex;
+        gap: 13px;
+        align-items: flex-start;
+      }
+      .finding.high {
+        border-left-color: #bf3348;
+      }
+      .finding .icon {
+        color: var(--amber);
+      }
+      .finding.high .icon {
+        color: var(--red);
+      }
+      .finding-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .finding strong {
+        font-size: 15px;
+      }
+      .text-link {
+        color: var(--blue);
+        border: 0;
+        background: transparent;
+        padding: 4px 0;
+        font-weight: 650;
+      }
+      .text-link:hover {
+        text-decoration: underline;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 680px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 12px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+        min-width: 105px;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #eaf0f8;
+        color: #3d5571;
+        z-index: 1;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      tr:nth-child(even) {
+        background: #f8fafd;
+      }
+      tr:hover td {
+        background: #eef5ff;
+      }
+      td .chip {
+        margin: 0;
+      }
+      .filterbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .filterbar input {
+        flex: 1;
+        min-width: 210px;
+      }
+      .filterbar input,
+      .filterbar select {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px 12px;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin: 10px 0;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      summary {
+        cursor: pointer;
+        padding: 13px 15px;
+        font-weight: 650;
+        display: list-item;
+      }
+      summary:hover {
+        background: #eef5ff;
+      }
+      .detail-body {
+        padding: 0 15px 15px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #eaf0f8;
+        border-radius: 7px;
+        padding: 12px;
+        font:
+          12px/1.6 Consolas,
+          monospace;
+      }
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .section[hidden] {
+        display: none;
+      }
+      .section > p {
+        margin: 0 0 15px;
+      }
+      .empty {
+        padding: 16px;
+        color: var(--muted);
+      }
+      body.dark {
+        color-scheme: dark;
+        --bg: #101d2c;
+        --panel: #182a3e;
+        --line: #314962;
+        --text: #e5effb;
+        --muted: #a3b8cf;
+        --blue: #79baff;
+        --shadow: none;
+      }
+      body.dark th,
+      body.dark pre {
+        background: #20364c;
+        color: #d4e5f6;
+      }
+      body.dark tr:nth-child(even) {
+        background: #1c3045;
+      }
+      body.dark tr:hover td,
+      body.dark summary:hover {
+        background: #273c53;
+      }
+      body.dark .bar {
+        background: #30465d;
+      }
+      body.dark .alert {
+        background: #3a3020;
+        color: #f5dbad;
+        border-color: #6e5330;
+      }
+      body.dark .alert strong {
+        color: #ffdc94;
+      }
+      body.dark .alert.neutral {
+        background: #203a56;
+        border-color: #31597c;
+        color: #c7e4ff;
+      }
+      body.dark .alert.neutral strong {
+        color: #d8ecff;
+      }
+      @media (max-width: 1050px) {
+        .layout {
+          grid-template-columns: 195px minmax(0, 1fr);
+        }
+        main {
+          padding: 22px;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 660px) {
+        .layout {
+          display: block;
+        }
+        .sidebar {
+          position: static;
+          height: auto;
+          padding: 12px;
+        }
+        .brand {
+          padding-bottom: 8px;
+        }
+        .nav-label,
+        .sidebar .foot {
+          display: none;
+        }
+        nav {
+          display: flex;
+          overflow: auto;
+        }
+        nav button {
+          width: auto;
+          white-space: nowrap;
+        }
+        .top {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        main {
+          padding: 16px;
+        }
+        .kpis {
+          gap: 9px;
+        }
+        .kpi {
+          padding: 13px;
+        }
+        .donutwrap {
+          gap: 12px;
+        }
+        .donut {
+          width: 110px;
+          height: 110px;
+        }
+      }
+      @media print {
+        .layout {
+          display: block;
+        }
+        .sidebar,
+        .toolbar,
+        .filterbar,
+        .text-link {
+          display: none !important;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        .section[hidden] {
+          display: block;
+        }
+        .panel,
+        .kpi {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        .scroll {
+          max-height: none;
+          overflow: visible;
+        }
+        .section {
+          break-before: page;
+        }
+        #overview {
+          break-before: auto;
+        }
+        th {
+          position: static;
+        }
+      }
+      .chip.blocker,
+      .chip.high-risk {
+        background: #fff0f2;
+        color: #a32136;
+        border-color: #f5c5ce;
+      }
+      .chip.warning,
+      .chip.manual {
+        background: #fff6e3;
+        color: #8c5300;
+        border-color: #f0d7a3;
+      }
+      .chip.passed {
+        background: #e8f7f0;
+        color: #16694a;
+        border-color: #b9e2cd;
+      }
+      .chip.not-applicable {
+        background: #edf1f7;
+        color: #526780;
+      }
+      .action-card {
+        border: 1px solid var(--line);
+        border-left: 4px solid #8195ae;
+        border-radius: 10px;
+        margin: 12px 0;
+        padding: 16px;
+        background: var(--panel);
+      }
+      .action-card.blocker,
+      .action-card.high-risk {
+        border-left-color: #c5364b;
+      }
+      .action-card.warning {
+        border-left-color: #e1a33f;
+      }
+      .action-card.passed {
+        border-left-color: #168369;
+      }
+      .action-card .heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .action-card .heading h3 {
+        margin: 0;
+        flex: 1;
+      }
+      .action-card dl {
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: 8px 14px;
+        margin: 12px 0 0;
+      }
+      .action-card dt {
+        color: var(--muted);
+        font-weight: 650;
+      }
+      .action-card dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .statusbar {
+        height: 10px;
+        display: flex;
+        overflow: hidden;
+        border-radius: 5px;
+        background: var(--line);
+        margin: 7px 0 14px;
+      }
+      .statusbar span {
+        display: block;
+        height: 100%;
+      }
+      .status-alert {
+        border-left: 4px solid var(--amber);
+      }
+      .status-alert.blocked {
+        border-left-color: var(--red);
+        background: #fff0f2;
+        border-color: #efb9c3;
+        color: #8f2337;
+      }
+      .status-alert.blocked strong {
+        color: #8f2337;
+      }
+      body.dark .status-alert.blocked {
+        background: #402634;
+        border-color: #925464;
+        color: #ffc8d2;
+      }
+      body.dark .status-alert.blocked strong {
+        color: #ffc8d2;
+      }
+      .readiness-kpis .kpi:nth-child(1) .kicon,
+      .readiness-kpis .kpi:nth-child(2) .kicon {
+        color: var(--red);
+        background: #fff0f2;
+      }
+      .readiness-kpis .kpi:nth-child(4) .kicon {
+        color: #526780;
+        background: #edf1f7;
+      }
+      .readiness-kpis .kpi:nth-child(1) .num,
+      .readiness-kpis .kpi:nth-child(2) .num {
+        color: var(--red);
+      }
+      body.dark .readiness-kpis .kpi:nth-child(1) .num,
+      body.dark .readiness-kpis .kpi:nth-child(2) .num {
+        color: #ffabb8;
+      }
+      .action-preview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .action-preview .finding {
+        margin: 0;
+      }
+      .action-preview .finding .chip {
+        flex: none;
+      }
+      @media (max-width: 660px) {
+        .action-card dl {
+          display: block;
+        }
+        .action-card dt {
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo" id="brandIcon"></div>
+          <div><strong>Endpoint Ninja</strong><small>Server readiness</small></div>
+        </div>
+        <div class="nav-label">ASSESSMENT</div>
+        <nav id="nav" aria-label="Report sections"></nav>
+        <div class="foot">
+          v0.4.2-preview<br />Read-only • Offline report<br /><br />Confidential assessment data. Review
+          before sharing.
+        </div>
+      </aside>
+      <main>
+        <div class="top">
+          <div>
+            <div class="eyebrow">Microsoft Intune / Windows Server</div>
+            <h1 id="pageTitle">Assessment overview</h1>
+            <p class="muted" id="metadata"></p>
+          </div>
+          <div class="toolbar">
+            <span class="chip">PREVIEW</span><button class="control" id="theme" type="button">Theme</button
+            ><button class="control" id="print" type="button">Print</button>
+          </div>
+        </div>
+        <div id="alerts"></div>
+        <div id="sections"></div>
+        <footer>
+          Endpoint Ninja · Intune Server Readiness · No external assets or telemetry. Findings describe
+          evidence and potential exposure, not a readiness certification.
+        </footer>
+      </main>
+    </div>
+    <noscript
+      >JavaScript is required to view this offline dashboard. CSV and JSON exports remain available.</noscript
+    >
+    <script id="evidence" type="application/octet-stream">
+      __EVIDENCE_BASE64__
+    </script>
+    <script>
+      "use strict";
+      const D = JSON.parse(
+        new TextDecoder().decode(
+          Uint8Array.from(atob(document.getElementById("evidence").textContent.trim()), (c) =>
+            c.charCodeAt(0),
+          ),
+        ),
+      );
+      const A = D.Assignments || [],
+        C = D.Coverage || [],
+        R = D.RoleAssignments || [],
+        E = D.Enrollment || [],
+        F = D.Filters || [],
+        CO = D.Compliance || [];
+      const paths = {
+        server:
+          '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>',
+        grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        alert: '<path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3h.01"/>',
+        users:
+          '<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>',
+        file: '<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/>',
+        filter: '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
+        shield: '<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+        key: '<circle cx="8" cy="9" r="5"/><path d="m12 13 8 8m-4-4 3-3m-6 1 3-3"/>',
+        check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+        print: '<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>',
+      };
+      function icon(k) {
+        return (
+          '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          (paths[k] || paths.file) +
+          "</svg>"
+        );
+      }
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, cls, txt) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (txt !== undefined) n.textContent = String(txt);
+        return n;
+      };
+      function node(parent, tag, cls, txt) {
+        const n = el(tag, cls, txt);
+        parent.append(n);
+        return n;
+      }
+      function addIcon(p, k) {
+        const n = el("span");
+        n.innerHTML = icon(k);
+        p.append(n);
+      }
+      function chip(p, s) {
+        const cls = [
+          "high",
+          "review",
+          "info",
+          "ok",
+          "failed",
+          "partial",
+          "manual",
+          "skipped",
+          "blocker",
+          "high risk",
+          "warning",
+          "passed",
+          "not applicable",
+        ].includes(String(s).toLowerCase())
+          ? String(s).toLowerCase().replace(/ /g, "-")
+          : "";
+        node(p, "span", "chip " + cls, s || "Unknown");
+      }
+      const Q = D.Readiness || [];
+      const unique = (arr, fn) => new Set(arr.map(fn).filter(Boolean)).size;
+      const count = (arr, fn) =>
+        arr.reduce((o, x) => {
+          const k = fn(x) || "Unknown";
+          o.set(k, (o.get(k) || 0) + 1);
+          return o;
+        }, new Map());
+      const sorted = (m) => [...m].sort((a, b) => b[1] - a[1]);
+      const tabs = [
+        ["overview", "Assessment overview", "grid"],
+        ["readiness", "Pre-enrollment readiness", "shield"],
+        ["findings", "Findings", "alert"],
+        ["groups", "Group targeting", "users"],
+        ["policies", "Policy inventory", "file"],
+        ["filters", "Assignment filters", "filter"],
+        ["enrollment", "Enrollment", "server"],
+        ["compliance", "Compliance checks", "shield"],
+        ["rbac", "Administrative access", "key"],
+        ["coverage", "Collection coverage", "check"],
+      ];
+      $("brandIcon").innerHTML = icon("server");
+      $("theme").innerHTML = icon("sun") + " Theme";
+      $("print").innerHTML = icon("print") + " Print";
+      $("theme").onclick = () => document.body.classList.toggle("dark");
+      $("print").onclick = () => window.print();
+      $("metadata").textContent = [
+        D.Mode || "Evidence snapshot",
+        "Tool: " + (D.ToolVersion || "Unknown"),
+        "Collected: " + (D.GeneratedUtc || "Unknown"),
+      ].join(" · ");
+      function go(id) {
+        for (const [k, t] of tabs) {
+          $(k).hidden = k !== id;
+          const b = $("nav-" + k);
+          b.classList.toggle("active", k === id);
+          if (k === id) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        }
+        $("pageTitle").textContent = tabs.find((x) => x[0] === id)[1];
+        window.scrollTo(0, 0);
+      }
+      for (const [k, t, i] of tabs) {
+        const b = node($("nav"), "button", "", "");
+        b.id = "nav-" + k;
+        b.type = "button";
+        addIcon(b, i);
+        node(b, "span", "", t === "Assessment overview" ? "Overview" : t);
+        b.onclick = () => go(k);
+        const s = node($("sections"), "section", "section");
+        s.id = k;
+        s.hidden = k !== "overview";
+      }
+      function alert(p, title, description, neutral = false) {
+        const a = node(p, "div", "alert" + (neutral ? " neutral" : ""));
+        addIcon(a, neutral ? "shield" : "alert");
+        const b = node(a, "div");
+        node(b, "strong", "", title);
+        node(b, "div", "", description);
+        return a;
+      }
+      alert(
+        $("alerts"),
+        "Assessment of potential exposure",
+        "Windows Server management is in Insider Preview. Group membership, settings applicability, exclusion precedence and effective administrative rights require validation.",
+        true,
+      );
+      if (D.Anonymized)
+        alert(
+          $("alerts"),
+          "Redacted report",
+          "Names, identifiers, rule text and free-form details have been removed or replaced. Review original evidence locally.",
+        );
+      if (C.some((x) => x.Status !== "OK"))
+        alert(
+          $("alerts"),
+          "Review collection coverage",
+          "Some controls are manual, skipped or incomplete. A successful collection does not establish that a tenant is ready.",
+        );
+      function panel(p, title, sub) {
+        const b = node(p, "div", "panel");
+        node(b, "h2", "", title);
+        if (sub) node(b, "p", "muted", sub);
+        return b;
+      }
+      function kpis(p, items) {
+        const b = node(p, "div", "kpis");
+        for (const [label, num, detail, ic] of items) {
+          const k = node(b, "div", "kpi");
+          const i = node(k, "div", "kicon");
+          addIcon(i, ic);
+          node(k, "div", "muted", label);
+          node(k, "div", "num", num);
+          node(k, "small", "", detail);
+        }
+      }
+      function table(p, rows, cols, search = false) {
+        let subset = rows.slice();
+        const box = node(p, "div");
+        let query, sev, work;
+        if (search) {
+          const bar = node(box, "div", "filterbar");
+          query = node(bar, "input");
+          query.type = "search";
+          query.placeholder = "Search evidence…";
+          query.setAttribute("aria-label", "Search evidence");
+          if (rows.some((r) => r.Severity)) {
+            sev = node(bar, "select");
+            sev.setAttribute("aria-label", "Severity");
+            for (const v of ["All severities", "High", "Review", "Info"]) node(sev, "option", "", v);
+          }
+          if (rows.some((r) => r.Workload)) {
+            work = node(bar, "select");
+            work.setAttribute("aria-label", "Workload");
+            for (const v of [
+              "All workloads",
+              ...Array.from(new Set(rows.map((r) => r.Workload).filter(Boolean))).sort(),
+            ])
+              node(work, "option", "", v);
+          }
+        }
+        const status = node(box, "p", "muted");
+        const sc = node(box, "div", "scroll");
+        const t = node(sc, "table");
+        const tr = node(node(t, "thead"), "tr");
+        for (const c of cols) node(tr, "th", "", Array.isArray(c) ? c[1] : c);
+        const body = node(t, "tbody");
+        function render() {
+          body.replaceChildren();
+          let filtered = subset.filter(
+            (r) =>
+              (!query || JSON.stringify(r).toLowerCase().includes(query.value.toLowerCase())) &&
+              (!sev || sev.selectedIndex === 0 || r.Severity === sev.value) &&
+              (!work || work.selectedIndex === 0 || r.Workload === work.value),
+          );
+          status.textContent = filtered.length + " of " + rows.length + " records";
+          for (const r of filtered) {
+            const line = node(body, "tr");
+            for (const c of cols) {
+              const key = Array.isArray(c) ? c[0] : c;
+              const td = node(line, "td");
+              const v = r[key];
+              if (["Status", "Severity"].includes(key)) chip(td, v);
+              else
+                td.textContent = Array.isArray(v)
+                  ? v.join("; ")
+                  : v === null || v === undefined || v === ""
+                    ? "—"
+                    : String(v);
+            }
+          }
+          if (!filtered.length) {
+            const td = node(node(body, "tr"), "td", "empty", "No records available. Check coverage.");
+            td.colSpan = cols.length;
+          }
+        }
+        if (query) query.oninput = render;
+        if (sev) sev.onchange = render;
+        if (work) work.onchange = render;
+        render();
+        return box;
+      }
+      function bars(p, entries) {
+        const max = Math.max(1, ...entries.map((x) => x[1]));
+        for (const [label, val] of entries) {
+          const r = node(p, "div", "bar-row");
+          const l = node(r, "div", "bar-label");
+          node(l, "span", "", label);
+          node(l, "b", "", val);
+          const b = node(r, "div", "bar");
+          node(b, "div", "fill").style.width = (val / max) * 100 + "%";
+        }
+      }
+      function donut(p, entries) {
+        const wrap = node(p, "div", "donutwrap");
+        const d = node(wrap, "div", "donut");
+        const total = entries.reduce((n, x) => n + x[1], 0);
+        let offset = 0;
+        const segments = [];
+        for (const [label, n, color] of entries) {
+          if (n) {
+            segments.push(color + " " + offset + "% " + (offset + (n / Math.max(1, total)) * 100) + "%");
+            offset += (n / Math.max(1, total)) * 100;
+          }
+        }
+        if (segments.length) d.style.background = "conic-gradient(" + segments.join(",") + ")";
+        const inner = node(d, "div");
+        node(inner, "b", "", total);
+        node(inner, "small", "", "Records");
+        const legend = node(wrap, "div", "legend");
+        for (const [label, n, color] of entries) {
+          const r = node(legend, "div", "legend-row");
+          node(r, "span", "dot").style.background = color;
+          node(r, "span", "", label);
+          node(r, "b", "", n);
+        }
+      }
+      function finding(p, title, desc, detail, high, target) {
+        const f = node(p, "div", "finding" + (high ? " high" : ""));
+        addIcon(f, "alert");
+        const b = node(f, "div", "finding-body");
+        node(b, "strong", "", title);
+        node(b, "p", "muted", desc);
+        if (detail) node(b, "p", "", detail);
+        if (target) {
+          const btn = node(b, "button", "text-link", "View evidence →");
+          btn.onclick = () => go(target);
+        }
+        chip(f, high ? "High" : "Review");
+      }
+      const groups = new Map();
+      for (const r of A) {
+        if (!r.GroupId) continue;
+        if (!groups.has(r.GroupId))
+          groups.set(r.GroupId, {
+            name: r.GroupName || r.GroupId,
+            rule: r.MembershipRule || "",
+            evidence: r.DynamicEvidence || "Not evaluated",
+            rows: [],
+          });
+        groups.get(r.GroupId).rows.push(r);
+      }
+      const grouped = [...groups.values()].sort((a, b) => b.rows.length - a.rows.length);
+      const high = A.filter((r) => r.Severity === "High"),
+        reviews = A.filter((r) => r.Severity === "Review");
+      const failed = C.filter((x) => ["Failed", "Partial"].includes(x.Status));
+      const incomplete = R.filter((x) => x.Finding === "Incomplete administrative scope evidence");
+      const overview = $("overview");
+      const order = ["Blocker", "High risk", "Warning", "Manual", "Passed", "Not applicable"];
+      const colors = {
+        Blocker: "#a32136",
+        "High risk": "#d55260",
+        Warning: "#e1a33f",
+        Manual: "#8195ae",
+        Passed: "#168369",
+        "Not applicable": "#cbd5e1",
+      };
+      const totals = Object.fromEntries(order.map((s) => [s, Q.filter((q) => q.Status === s).length]));
+      const ordered = Q.slice().sort((a, b) => order.indexOf(a.Status) - order.indexOf(b.Status));
+      const reviewStatus = totals.Blocker
+        ? "Blockers detected"
+        : !Q.length || totals["High risk"] || totals.Warning || totals.Manual
+          ? "Review required before enrollment"
+          : "No issues detected within assessed scope";
+      alert(
+        overview,
+        reviewStatus,
+        "Nonproduction preview only. " +
+          totals.Blocker +
+          " confirmed blocker(s), " +
+          totals["High risk"] +
+          " potential high-risk finding(s), " +
+          totals.Warning +
+          " warning(s) and " +
+          totals.Manual +
+          " manual check(s). No readiness certification.",
+        false,
+      ).classList.add("status-alert", totals.Blocker ? "blocked" : "review");
+      const pre = $("readiness");
+      alert(
+        pre,
+        reviewStatus,
+        "Resolve confirmed blockers; assess high risks and warnings; complete manual checks before allowing pilot enrollment.",
+        false,
+      ).classList.add("status-alert", totals.Blocker ? "blocked" : "review");
+      kpis(pre, [
+        ["Blockers", totals.Blocker, "Confirmed local prerequisite failures", "alert"],
+        ["High risks", totals["High risk"], "Potential security or policy exposure", "shield"],
+        ["Warnings", totals.Warning, "Configuration review required", "alert"],
+        ["Manual checks", totals.Manual, "Evidence or validation missing", "check"],
+      ]);
+      pre.querySelector(".kpis").classList.add("readiness-kpis");
+      const urgent = ordered.filter((q) => ["Blocker", "High risk"].includes(q.Status));
+      if (urgent.length) {
+        const p = panel(
+          pre,
+          "Resolve first",
+          "Confirmed blockers and potential high-risk findings. The complete plan is below.",
+        );
+        const wrap = node(p, "div", "action-preview");
+        for (const q of urgent.slice(0, 4)) {
+          const f = node(wrap, "div", "finding high");
+          addIcon(f, "alert");
+          const body = node(f, "div", "finding-body");
+          node(body, "strong", "", q.Title);
+          node(body, "p", "muted", q.Object || q.Category);
+          node(body, "p", "", q.Action);
+          chip(f, q.Status);
+        }
+        if (urgent.length > 4)
+          node(p, "p", "muted", urgent.length - 4 + " additional high-priority records in the action plan.");
+      }
+      const rdGrid = node(pre, "div", "grid2");
+      donut(
+        panel(rdGrid, "Check distribution", "Counts of readiness records, not an overall score"),
+        order.map((s) => [s, totals[s], colors[s]]),
+      );
+      const catPanel = panel(rdGrid, "Readiness by category", "Status distribution within each category");
+      for (const cat of [...new Set(Q.map((q) => q.Category))]) {
+        const rows = Q.filter((q) => q.Category === cat);
+        const row = node(catPanel, "div", "bar-label");
+        node(row, "span", "", cat);
+        node(row, "b", "", rows.length + " checks");
+        const bar = node(catPanel, "div", "statusbar");
+        for (const st of order) {
+          const n = rows.filter((q) => q.Status === st).length;
+          if (n) {
+            const segment = node(bar, "span");
+            segment.style.width = (100 * n) / rows.length + "%";
+            segment.style.background = colors[st];
+            segment.title = st + ": " + n;
+          }
+        }
+      }
+      const ap = panel(
+        pre,
+        "Priority action plan",
+        "Evidence, impact, recommended action and portal location. Statuses are scoped to each check.",
+      );
+      const controls = node(ap, "div", "filterbar");
+      const sr = node(controls, "input");
+      sr.type = "search";
+      sr.placeholder = "Search action plan…";
+      sr.setAttribute("aria-label", "Search action plan");
+      const ss = node(controls, "select");
+      ss.setAttribute("aria-label", "Readiness status");
+      for (const st of ["All statuses", ...order]) node(ss, "option", "", st);
+      const cs = node(controls, "select");
+      cs.setAttribute("aria-label", "Readiness category");
+      for (const c of ["All categories", ...new Set(Q.map((q) => q.Category))]) node(cs, "option", "", c);
+      const results = node(ap, "p", "muted");
+      const actionList = node(ap, "div");
+      function renderPlan() {
+        actionList.replaceChildren();
+        const visible = ordered.filter(
+          (q) =>
+            (ss.selectedIndex === 0 || q.Status === ss.value) &&
+            (cs.selectedIndex === 0 || q.Category === cs.value) &&
+            JSON.stringify(q).toLowerCase().includes(sr.value.toLowerCase()),
+        );
+        results.textContent = visible.length + " of " + Q.length + " checks";
+        for (const q of visible) {
+          const card = node(
+            actionList,
+            "article",
+            "action-card " + String(q.Status).toLowerCase().replace(/ /g, "-"),
+          );
+          const header = node(card, "div", "heading");
+          addIcon(
+            header,
+            ["Blocker", "High risk", "Warning"].includes(q.Status)
+              ? "alert"
+              : q.Status === "Passed"
+                ? "check"
+                : "shield",
+          );
+          node(header, "h3", "", q.Title);
+          chip(header, q.Status);
+          node(card, "p", "muted", [q.CheckId, q.Category, q.Object].filter(Boolean).join(" · "));
+          const dl = node(card, "dl");
+          for (const [label, value] of [
+            ["Evidence", q.Evidence],
+            ["Potential impact", q.Impact],
+            ["Recommended action", q.Action],
+            ["Where to configure", q.Portal],
+          ]) {
+            node(dl, "dt", "", label);
+            node(dl, "dd", "", value || "—");
+          }
+          if (q.Reference && q.Reference.startsWith("https://learn.microsoft.com/")) {
+            const ref = node(node(card, "p"), "a", "", "Microsoft documentation");
+            ref.href = q.Reference;
+            ref.target = "_blank";
+            ref.rel = "noopener noreferrer";
+          }
+        }
+        if (!visible.length)
+          node(actionList, "p", "muted", "No matching readiness records. Review collection coverage.");
+      }
+      sr.oninput = ss.onchange = cs.onchange = renderPlan;
+      renderPlan();
+      const preBtn = node(overview, "button", "control", "Open pre-enrollment readiness →");
+      preBtn.onclick = () => go("readiness");
+      kpis(overview, [
+        [
+          "Objects inventoried",
+          unique(A, (r) => r.ObjectId),
+          "Distinct objects represented in assignment evidence",
+          "file",
+        ],
+        ["High-priority rows", high.length, "Potential exposure, not confirmed application", "alert"],
+        ["Review rows", reviews.length, "Assignment evidence requiring review", "filter"],
+        [
+          "Collected areas",
+          C.filter((x) => x.Status === "OK").length,
+          "Collection status, not a readiness score",
+          "check",
+        ],
+      ]);
+      const charts = node(overview, "div", "grid2");
+      donut(panel(charts, "Collection coverage", "Area-level status"), [
+        ["Collected", C.filter((x) => x.Status === "OK").length, "#168369"],
+        ["Manual", C.filter((x) => x.Status === "Manual").length, "#e1a33f"],
+        ["Skipped", C.filter((x) => x.Status === "Skipped").length, "#8195ae"],
+        ["Failed / partial", failed.length, "#c5364b"],
+        [
+          "Other",
+          C.filter((x) => !["OK", "Manual", "Skipped", "Failed", "Partial"].includes(x.Status)).length,
+          "#526780",
+        ],
+      ]);
+      bars(
+        panel(charts, "Workload inventory", "Distinct object count by workload"),
+        sorted(
+          count(
+            [...new Map(A.filter((r) => r.ObjectId).map((r) => [r.Workload + "|" + r.ObjectId, r])).values()],
+            (r) => r.Workload,
+          ),
+        ),
+      );
+      const priorities = panel(
+        overview,
+        "Priority review",
+        "Grouped evidence to investigate before server enrollment",
+      );
+      for (const g of grouped.filter((x) =>
+        x.rows.some((r) => r.Finding === "Potential server membership"),
+      )) {
+        finding(
+          priorities,
+          g.name,
+          g.rows.length + " related assignment records",
+          g.evidence,
+          false,
+          "groups",
+        );
+      }
+      for (const r of high.slice(0, 8))
+        finding(priorities, r.Name, r.Finding, r.Recommendation, true, "policies");
+      if (incomplete.length)
+        finding(
+          priorities,
+          "Administrative scope evidence incomplete",
+          incomplete.length + " role assignments",
+          "Verify member groups, scope groups, tags and privileges.",
+          false,
+          "rbac",
+        );
+      const broad = A.filter(
+        (r) =>
+          r.Finding === "Broad targeting; template metadata missing" ||
+          r.Finding === "Enrollment template applicability review",
+      );
+      if (broad.length)
+        finding(
+          priorities,
+          "Broad targeting needs policy classification",
+          broad.length + " assignment records",
+          "Verify the Graph template metadata and supported settings.",
+          false,
+          "policies",
+        );
+      const complianceReview = CO.filter((r) => Array.isArray(r.Enabled) && r.Enabled.length);
+      if (complianceReview.length)
+        finding(
+          priorities,
+          "Compliance settings outside the preview",
+          complianceReview.length + " policies with excluded checks enabled",
+          "Review assignments before enrolling Windows Server.",
+          "",
+          "compliance",
+        );
+      if (failed.length)
+        finding(
+          priorities,
+          "Incomplete collection",
+          failed.length + " areas failed or partial",
+          "Check Graph permissions and retry collection.",
+          false,
+          "coverage",
+        );
+      if (!priorities.querySelector(".finding"))
+        node(
+          priorities,
+          "p",
+          "muted",
+          "No priority entries from the implemented rules. Manual checks may remain.",
+        );
+      const findings = $("findings");
+      bars(
+        panel(
+          findings,
+          "Finding distribution",
+          "Assignment rows; grouped findings do not establish effective exposure",
+        ),
+        sorted(count(A, (r) => r.Finding)),
+      );
+      table(
+        panel(findings, "Review evidence"),
+        A.filter((r) => r.Severity !== "Info"),
+        [["Severity", "Priority"], "CheckId", "Name", "Workload", "GroupName", "Finding", "Recommendation"],
+        true,
+      );
+      const gp = $("groups");
+      bars(
+        panel(
+          gp,
+          "Assignment relationships",
+          "All related assignment rows, including exclusions and inventory-only entries",
+        ),
+        grouped.map((g) => [g.name, g.rows.length]),
+      );
+      const gdetails = panel(
+        gp,
+        "Group evidence",
+        "Review once per group, then inspect each related configuration.",
+      );
+      for (const g of grouped) {
+        const d = node(gdetails, "details");
+        node(d, "summary", "", g.name + " · " + g.rows.length + " related rows");
+        const b = node(d, "div", "detail-body");
+        node(b, "p", "", g.evidence);
+        if (g.rule) node(b, "pre", "", g.rule);
+        table(b, g.rows, [
+          "Severity",
+          "Name",
+          "Workload",
+          "TargetType",
+          "FilterMode",
+          "Finding",
+          "Applicability",
+        ]);
+      }
+      const pol = $("policies");
+      table(
+        panel(
+          pol,
+          "Assignment evidence",
+          "Search by object, group, workload or finding. Each row represents an assignment or an unassigned object.",
+        ),
+        A,
+        [
+          "Severity",
+          "Name",
+          "Workload",
+          "TemplateFamily",
+          "TemplateDisplayName",
+          "Technologies",
+          "Platform",
+          "Intent",
+          "TargetType",
+          "GroupName",
+          "FilterMode",
+          "FilterName",
+          "FilterResult",
+          "Finding",
+          "Applicability",
+          "Recommendation",
+        ],
+        true,
+      );
+      const fil = $("filters");
+      if (D.LegacySource)
+        alert(
+          fil,
+          "Legacy snapshot",
+          "The v0.2 evidence did not export the full filter inventory. Counts below describe only embedded filter evidence. Run live collection for complete inventory.",
+        );
+      const used = new Set(
+        A.filter(
+          (r) =>
+            r.FilterId &&
+            r.FilterId !== "00000000-0000-0000-0000-000000000000" &&
+            ["include", "exclude"].includes(r.FilterMode),
+        ).map((r) => r.FilterId),
+      );
+      kpis(fil, [
+        [
+          "Filters in evidence",
+          D.LegacySource ? "Unknown" : F.length,
+          "Legacy evidence may omit inventory",
+          "filter",
+        ],
+        ["Referenced IDs", used.size, "Include/exclude assignments only", "file"],
+        [
+          "Unreferenced filters",
+          D.LegacySource ? "Unknown" : F.filter((f) => !used.has(f.id)).length,
+          "Within collected evidence only",
+          "check",
+        ],
+        [
+          "Unresolved rows",
+          A.filter((r) => r.Finding === "Unresolved assignment filter").length,
+          "Review missing filter properties",
+          "alert",
+        ],
+      ]);
+      table(
+        panel(fil, "Filter inventory"),
+        F.map((f) => ({
+          ...f,
+          References: A.filter((r) => r.FilterId === f.id && ["include", "exclude"].includes(r.FilterMode))
+            .length,
+        })),
+        [["displayName", "Name"], "platform", "rule", "References"],
+        true,
+      );
+      const en = $("enrollment");
+      alert(
+        en,
+        "Server devices control remains manual",
+        "The blockedSkus field alone does not establish the portal Server devices setting. Verify priority, assignments and ownership restrictions.",
+      );
+      table(panel(en, "Windows platform restrictions"), E, [
+        "Name",
+        "Priority",
+        "PlatformBlocked",
+        "PersonalDeviceEnrollmentBlocked",
+        "BlockedSkus",
+        "ServerDevices",
+        "Recommendation",
+      ]);
+      table(
+        panel(en, "Enrollment assignment evidence"),
+        A.filter((r) => r.Workload === "Enrollment configurations"),
+        ["Name", "TargetType", "GroupName", "FilterMode", "Finding"],
+      );
+      const co = $("compliance");
+      alert(
+        co,
+        "Preview compliance limitations",
+        "Firewall, antivirus, antispyware and Configuration Manager compliance evaluation are excluded from the documented preview. True values are review evidence only; check targeting.",
+      );
+      table(panel(co, "Compliance settings evidence"), CO, ["Name", "Enabled", "Missing"]);
+      if (!CO.length)
+        node(
+          co,
+          "p",
+          "muted",
+          "No detailed compliance setting evidence in this snapshot. Run live collection.",
+        );
+      const up = panel(
+        $("readiness"),
+        "Update ring evidence",
+        "Read-only settings from documented update ring properties; effective targeting is not computed.",
+      );
+      table(
+        up,
+        (D.UpdateRings || []).map((r) => ({ Name: r.Name, ...r.Settings })),
+        [
+          "Name",
+          "automaticUpdateMode",
+          "qualityUpdatesDeferralPeriodInDays",
+          "deadlineForQualityUpdatesInDays",
+          "deadlineGracePeriodInDays",
+          "postponeRebootUntilAfterDeadline",
+        ],
+        true,
+      );
+      const rb = $("rbac");
+      kpis(rb, [
+        [
+          "Role definitions",
+          D.Anonymized ? "Redacted" : (D.RoleDefinitions || []).length,
+          "Definitions collected",
+          "key",
+        ],
+        ["Role assignments", R.length, "Administrative assignment records", "users"],
+        ["Incomplete scope", incomplete.length, "Scope evidence requires review", "alert"],
+        ["Scope tags", D.Anonymized ? "Redacted" : (D.ScopeTags || []).length, "Inventory only", "filter"],
+      ]);
+      alert(
+        rb,
+        "Permissions are not effective access",
+        "Allowed and denied action strings are role-definition evidence. Membership, scope tag inheritance, Entra roles and Azure RBAC are not resolved into effective rights.",
+        true,
+      );
+      const rp = panel(rb, "Administrative assignments");
+      for (const r of R) {
+        const d = node(rp, "details");
+        node(d, "summary", "", r.Name + " · " + (r.RoleDefinition || "Unknown role"));
+        const b = node(d, "div", "detail-body");
+        node(b, "p", "", r.Finding || "Review assignment");
+        table(
+          b,
+          [r],
+          [
+            "ScopeType",
+            "AdminGroups",
+            "Members",
+            "ScopeGroups",
+            "ResourceScopes",
+            "ScopeMembers",
+            "ScopeTags",
+            "ScopeTagNames",
+            "DetailStatus",
+            "MissingFields",
+            "AllowedActionCount",
+          ],
+        );
+        node(b, "h3", "", "Sensitive action patterns (heuristic)");
+        node(b, "pre", "", r.SensitiveActions || "No matching action evidence");
+        node(b, "h3", "", "All allowed action strings");
+        node(b, "pre", "", r.AllowedActions || "Not available");
+        node(b, "h3", "", "Denied action strings");
+        node(b, "pre", "", r.DeniedActions || "None returned / not available");
+      }
+      table(
+        panel(rb, "Scope tag inventory"),
+        D.ScopeTags || [],
+        [["displayName", "Name"], "id", "isBuiltIn"],
+        true,
+      );
+      const cv = $("coverage");
+      table(
+        panel(cv, "Collection and manual checks", "A status of OK refers to collection only."),
+        C,
+        ["Area", "Status", "Detail"],
+        true,
+      );
+      const refs = panel(cv, "Documentation");
+      for (const [label, url] of [
+        [
+          "Windows Server management (Insider preview)",
+          "https://learn.microsoft.com/en-us/intune/solutions/end-to-end-guides/windows-server-endpoints-get-started",
+        ],
+        [
+          "Assignment filter properties",
+          "https://learn.microsoft.com/en-us/intune/fundamentals/filters/ref-device-properties",
+        ],
+        [
+          "Role-based access control",
+          "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview",
+        ],
+      ]) {
+        const a = node(node(refs, "p"), "a", "", label);
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      go("overview");
+    </script>
+  </body>
+</html>

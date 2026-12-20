@@ -1,6 +1,6 @@
 # Getting started
 
-This guide applies to v0.4.1-preview. The main script assesses tenant configuration; the optional local preflight inspects a candidate server. Neither enrolls devices or changes tenant configuration.
+This guide applies to v0.4.2-preview. The main script assesses tenant configuration; the optional local preflight inspects a candidate server. Neither enrolls devices or changes tenant configuration.
 
 ## 1. Prepare the workstation
 
@@ -68,7 +68,7 @@ The additional read-only scope is `DeviceManagementScripts.Read.All`. Script bod
 
 ## 4. Locate and interpret the report
 
-Each successful run writes a unique directory named `Run-<UTC timestamp>-<random suffix>` under the selected output directory. The console prints the path. Open `Report.html` in a modern browser; the report requires no network connection.
+Each successful run writes a unique directory named `Run-<UTC timestamp>-<random suffix>` under the selected output directory. The console prints the path only after the output set, known tenant identifiers and decoded HTML/JSON evidence have been verified. A failed validation does not create a completed run directory. An interrupted or unsuccessfully cleaned-up run can leave a `.pending-*` directory; treat that directory as sensitive, incomplete output. Open `Report.html` in a modern browser; the report requires no network connection.
 
 For example, after a run using `./Assessment`, on Windows:
 
@@ -91,7 +91,7 @@ Review Collection coverage before using the Pre-enrollment readiness action plan
 
 ## 5. Re-analyze an existing evidence file
 
-Use an actual `Evidence.json` from an earlier run. Enter its full path without enclosing quotes when prompted. Schemas 0.2, 0.3 and 0.4 are supported.
+Use an actual `Evidence.json` from an earlier run. Enter its full path without enclosing quotes when prompted. Schemas 0.2, 0.3 and 0.4 are supported. Invalid collection structures are rejected. The exported `ToolVersion` identifies the generator version, and `SourceToolVersion` records the immediate input generator version if available; older snapshots report `Unknown`.
 
 ```powershell
 $EvidencePath = Read-Host 'Full path to Evidence.json'
@@ -137,7 +137,7 @@ For a reduced-detail projection during live collection:
     -Anonymize
 ```
 
-The projection replaces object/group identifiers with per-run tokens, removes names, raw rule expressions, error details and other free-form metadata, and retains selected classifications and correlations. Role action and scope tag details, local preflight and update ring detail are omitted; check IDs and statuses remain visible. Older redacted snapshots may lack metadata. This is intentionally lossy, not a guarantee of anonymity. Counts and topology may reveal information. Inspect all exports before sharing.
+Re-exporting a snapshot already labeled anonymized applies the projection again rather than trusting its flag; tokens may change. The projection replaces object/group identifiers with per-run tokens, removes names, raw rule expressions, error details and other free-form metadata, and retains selected classifications and correlations. Role action and scope tag details, local preflight and update ring detail are omitted; check IDs and statuses remain visible. Older redacted snapshots may lack metadata. This is intentionally lossy, not a guarantee of anonymity. Counts and topology may reveal information. Inspect all exports before sharing.
 
 ## 7. Local Windows Server preflight
 
@@ -174,7 +174,7 @@ $PreflightPath = Read-Host 'Full path to ServerPreflight.json'
     -OutputPath ./CombinedAssessment
 ```
 
-The original preflight file is unchanged. Redacted evidence cannot be used to add a preflight. Reduced-detail exports omit raw local preflight detail.
+Missing observations in older nonempty preflight files are marked Manual; duplicate or invalid check records are rejected. Version metadata is included when available. The original preflight file is unchanged. Redacted evidence cannot be used to add a preflight. Reduced-detail exports omit raw local preflight detail.
 
 ## 8. Parameter reference
 

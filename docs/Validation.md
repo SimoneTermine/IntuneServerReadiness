@@ -1,4 +1,10 @@
-# Validation status — v0.4.1-preview
+# Validation status
+
+## v0.4.2-preview candidate
+
+Local validation on Linux with PowerShell 7.4.19 and Pester 5.9.1: 64 tests passed, zero failed. PSScriptAnalyzer 1.25.0 reported no errors and no violations of the selected formatting rules; remaining warnings are reported for review. The previous 52 tests continue to pass. Synthetic standard and reduced-detail offline assessments generated all ten artifacts successfully. A Chromium/Playwright smoke test exercised all ten dashboard sections, searching, filtering, theme, a narrow viewport, untrusted text rendering and no external network requests. Windows PowerShell 5.1 smoke testing and cross-platform CI are configured; fresh live tenant and nonproduction Windows Server preview validation are still required before release.
+
+The following lab and CI records document the previous v0.4.1-preview series; they do not establish live validation of v0.4.2.
 
 ## Automated checks
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4.2-preview
+
+- Format PowerShell scripts, tests and the self-contained HTML/CSS/JavaScript template for maintainability; add comment-based help and repository style settings.
+- Keep all twelve local preflight observations on collection errors; distinguish unknown join and service state, and inspect pending-file-rename reboot evidence without exporting paths.
+- Validate preflight input structure and duplicate IDs, explicitly mark missing legacy checks as Manual, and validate preflight embedded in offline evidence.
+- Normalize missing legacy collections and reject malformed offline input; apply the reduced-detail projection even to evidence already labeled anonymized.
+- Stage and validate all ten report artifacts, including known tenant identifiers and JSON/HTML consistency, before publishing a completed run directory.
+- Add tool version metadata without changing the existing evidence schemas, Graph permissions or read-only collection model.
+- Add preflight, privacy and output regression tests; check warnings, enforce selected formatting rules, and add Windows PowerShell 5.1 and Chromium smoke tests to CI.
+- Regenerate the synthetic report. Fresh live-tenant and Windows Server preview lab validation remains pending.
+
 ## v0.4.1-preview
 
 - Group readiness findings by explicit GroupId, including hashtable evidence.

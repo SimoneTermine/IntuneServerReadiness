@@ -37,3 +37,7 @@ Evidence*.json
 !templates/Report.html
 !examples/SampleReport.html
 !examples/SyntheticEvidence.json
+
+# Incomplete staged exports and optional local browser-test dependencies
+.pending-*/
+node_modules/
