@@ -12,6 +12,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Parse PowerShell and run Pester
         shell: pwsh
         run: |
@@ -24,11 +26,47 @@ jobs:
           Install-Module Pester -RequiredVersion 5.9.1 -Scope CurrentUser -Force
           Import-Module Pester -RequiredVersion 5.9.1
           Invoke-Pester -Path ./tests -CI -Output Detailed
-      - name: Static analysis
+      - name: Static analysis and formatting checks
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
-          $issues = @(Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error)
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.25.0
+          $issues = @(Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error,Warning -Settings @{})
           $issues | Format-Table -AutoSize
-          if ($issues.Count) { throw 'PSScriptAnalyzer reported errors' }
+          if (@($issues | Where-Object Severity -eq 'Error').Count) { throw 'PSScriptAnalyzer reported errors' }
+          $style = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1)
+          $style | Format-Table -AutoSize
+          if ($style.Count) { throw 'PSScriptAnalyzer reported formatting violations' }
+      - name: Windows PowerShell 5.1 preflight smoke
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tokens = $null; $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'Get-WindowsServerPreflight.ps1'),[ref]$tokens,[ref]$errors)
+          if ($errors.Count) { throw ($errors | Out-String) }
+          if ($PSVersionTable.PSVersion.Major -ne 5) { throw 'Expected Windows PowerShell 5.1' }
+          $path = Join-Path $env:RUNNER_TEMP ('isr-preflight-' + [guid]::NewGuid().ToString('N') + '.json')
+          try {
+            .\Get-WindowsServerPreflight.ps1 -OutputPath $path
+            $result = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+            if ($result.SchemaVersion -ne 'preflight-1' -or @($result.Checks).Count -ne 12 -or @($result.Checks.CheckId | Sort-Object -Unique).Count -ne 12) { throw 'Unexpected preflight results' }
+          } finally {
+            Remove-Item -LiteralPath $path -ErrorAction SilentlyContinue
+          }
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Regenerate synthetic report
+        shell: pwsh
+        run: ./examples/New-SampleReport.ps1
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Test offline report in Chromium
+        run: node tests/browser/smoke.cjs

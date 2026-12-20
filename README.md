@@ -1,4 +1,4 @@
-# Intune Server Readiness — v0.4.1-preview
+# Intune Server Readiness — v0.4.2-preview
 
 Endpoint Ninja's independent, read-only assessment utility for preparing Microsoft Intune tenants for Windows Server Insider Preview management. It identifies potential exposure, configuration risks and evidence gaps before pilot enrollment. It is not a Microsoft product, a readiness certification or approval for production enrollment.
 
@@ -64,7 +64,7 @@ Sign in to the target tenant when prompted. The script requests read-only delega
 
 ### Open the results
 
-Each execution creates a unique `Run-*` directory inside the output path. The console prints its location when reporting succeeds. Open the corresponding `Report.html` in a modern browser. Start with **Collection coverage** and **Pre-enrollment readiness**.
+Each successful execution creates a unique `Run-*` directory inside the output path after validating the complete export set and checking known tenant identifiers, including the decoded HTML evidence. The console prints its location when reporting succeeds. Open the corresponding `Report.html` in a modern browser. Start with **Collection coverage** and **Pre-enrollment readiness**.
 
 To re-analyze previous evidence or create a reduced-detail report, follow the [complete getting started guide](docs/GettingStarted.md).
 
@@ -120,7 +120,7 @@ The optional `-Anonymize` switch generates a reduced-detail projection; it does 
 
 ## Project status
 
-Version `v0.4.1-preview`. The [December 12, 2026 post-merge CI run](https://github.com/SimoneTermine/IntuneServerReadiness/actions/runs/48959434068) succeeded on Windows and Ubuntu, including PowerShell parsing, Pester and error-level PSScriptAnalyzer checks. Lab evidence includes successful tenant collection, a local preflight on Windows Server vNext build 29706.1000 with Desktop Experience, and offline integration of the preflight with tenant evidence. These results are limited to the tested environment. See [validation status](docs/Validation.md) for evidence, scope and remaining checks.
+Version `v0.4.2-preview` introduces a maintainability and reliability update. The previous [December 12, 2026 post-merge CI run](https://github.com/SimoneTermine/IntuneServerReadiness/actions/runs/48959434068) and lab validation apply to the v0.4.1 series. For the new version, see [validation status](docs/Validation.md) for automated checks, browser smoke testing and outstanding Windows Server/tenant lab validation. Evidence now records the report generator version; this is version metadata, not proof of an exact Git revision.
 
 Microsoft references: [Windows Server preview](https://learn.microsoft.com/en-us/intune/solutions/end-to-end-guides/windows-server-endpoints-get-started), [Graph role assignment](https://learn.microsoft.com/en-us/graph/api/resources/intune-rbac-deviceandappmanagementroleassignment?view=graph-rest-beta), [configuration template reference](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationpolicytemplatereference?view=graph-rest-beta), [compliance properties](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-windows10compliancepolicy?view=graph-rest-beta).
 
