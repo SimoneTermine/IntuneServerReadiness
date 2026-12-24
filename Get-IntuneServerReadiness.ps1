@@ -1,4 +1,4 @@
-#Requires -Version 7.2
+#Requires PS -Version 7.2
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,ParameterSetName="Live")][guid]$TenantId,
